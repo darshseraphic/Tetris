@@ -28,6 +28,7 @@
       `Current theme: ${label.textContent}. Click to switch to ${next[0].toUpperCase()}${next.slice(1)}.`
     );
     button.title = `Switch to ${next[0].toUpperCase()}${next.slice(1)} theme`;
+    window.dispatchEvent(new Event("blockfall:themechange"));
   }
 
   function persistTheme(theme) {
@@ -40,6 +41,18 @@
     } catch (_error) {
       // Theme changes should still apply if extension storage is unavailable.
     }
+  }
+
+  const systemPreference = window.matchMedia("(prefers-color-scheme: dark)");
+  const onSystemPreferenceChange = () => {
+    if (currentTheme === "system") {
+      window.dispatchEvent(new Event("blockfall:themechange"));
+    }
+  };
+  if (typeof systemPreference.addEventListener === "function") {
+    systemPreference.addEventListener("change", onSystemPreferenceChange);
+  } else if (typeof systemPreference.addListener === "function") {
+    systemPreference.addListener(onSystemPreferenceChange);
   }
 
   button.addEventListener("click", () => {

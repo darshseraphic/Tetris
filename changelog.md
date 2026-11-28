@@ -2,6 +2,13 @@
 
 Notable user-facing changes to Block Fall are recorded here. Versions correspond to the `version` field in `manifest.json`.
 
+## [1.2.4]
+
+- Made the playfield background follow the active theme: white in Light mode and near-black in Dark mode.
+- Changed all tetromino blocks and piece previews to a single high-contrast fill: near-black in Light mode and white in Dark mode.
+- Updated the grid, ghost-piece outline, board frame, and game overlay to remain legible across themes.
+- Redraws the board and previews immediately when the selected theme or the operating-system theme changes.
+
 ## [1.2.3]
 
 - Simplified the ready screen to show the centered **Start game** button without the previous introductory headline and description.

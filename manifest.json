@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Block Fall \u2014 Tetris Side Panel",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "A focused, monochrome Tetris game that lives in Chrome's side panel.",
   "minimum_chrome_version": "116",
   "permissions": [

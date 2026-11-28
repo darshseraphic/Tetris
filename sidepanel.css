@@ -20,6 +20,14 @@
   --scrollbar-thumb: #111111;
   --danger: #555555;
   --shadow: 0 1px 1px rgba(0, 0, 0, .025);
+  --board-bg: #FFFFFF;
+  --board-grid: #E8E8E8;
+  --board-border: #D0D0D0;
+  --block-fill: #111111;
+  --block-stroke: rgba(255, 255, 255, .2);
+  --ghost-stroke: rgba(17, 17, 17, .42);
+  --preview-empty: #B8B8B8;
+  --overlay-bg: rgba(255, 255, 255, .94);
   --radius-shell: 20px;
   --radius-card: 16px;
   --radius-control: 11px;
@@ -50,6 +58,14 @@
   --scrollbar-thumb: #FFFFFF;
   --danger: #D0D0D0;
   --shadow: none;
+  --board-bg: #101010;
+  --board-grid: #292929;
+  --board-border: #404040;
+  --block-fill: #FFFFFF;
+  --block-stroke: rgba(17, 17, 17, .2);
+  --ghost-stroke: rgba(245, 245, 240, .52);
+  --preview-empty: #686868;
+  --overlay-bg: rgba(16, 16, 16, .94);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -75,6 +91,14 @@
     --scrollbar-thumb: #FFFFFF;
     --danger: #D0D0D0;
     --shadow: none;
+    --board-bg: #101010;
+    --board-grid: #292929;
+    --board-border: #404040;
+    --block-fill: #FFFFFF;
+    --block-stroke: rgba(17, 17, 17, .2);
+    --ghost-stroke: rgba(245, 245, 240, .52);
+    --preview-empty: #686868;
+    --overlay-bg: rgba(16, 16, 16, .94);
   }
 }
 
@@ -253,9 +277,9 @@ h1 {
   margin: 0 auto;
   padding: 8px;
   overflow: hidden;
-  border: 1px solid #303030;
+  border: 1px solid var(--board-border);
   border-radius: 17px;
-  background: #111111;
+  background: var(--board-bg);
   box-shadow: var(--shadow);
 }
 #game-board {
@@ -263,7 +287,7 @@ h1 {
   width: 100%;
   height: auto;
   border-radius: 9px;
-  background: #141414;
+  background: var(--board-bg);
   image-rendering: pixelated;
   touch-action: manipulation;
 }
@@ -277,14 +301,14 @@ h1 {
   padding: clamp(18px, 7%, 30px);
   text-align: center;
   border-radius: 9px;
-  color: #F4F4F4;
-  background: rgba(16, 16, 16, .94);
+  color: var(--ink);
+  background: var(--overlay-bg);
   transition: opacity 150ms ease;
 }
 .game-overlay[hidden] { display: none; }
 .overlay-kicker {
   margin: 0;
-  color: #A5A5A5;
+  color: var(--muted);
   font-family: var(--mono);
   font-size: 9px;
   font-weight: 700;
@@ -300,7 +324,7 @@ h1 {
 .game-overlay p:not(.overlay-kicker) {
   max-width: 220px;
   margin: 0 auto 18px;
-  color: #C0C0C0;
+  color: var(--secondary);
   font-size: 12px;
   line-height: 1.6;
 }
@@ -441,7 +465,7 @@ h1 {
 .button:hover:not(:disabled) { filter: brightness(.96); }
 .button:active:not(:disabled) { transform: translateY(1px); }
 .button:disabled { opacity: .38; cursor: not-allowed; }
-.button-light { color: #111111; background: #F3F3F3; }
+.button-light { color: var(--button-text); background: var(--button-ink); }
 .button-primary { color: var(--button-text); background: var(--button-ink); }
 .button-secondary { color: var(--ink); border-color: var(--line-strong); background: var(--surface); }
 .button-outline { color: var(--ink); border-color: var(--line-strong); background: transparent; }

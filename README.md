@@ -78,6 +78,7 @@ For keyboard play, click the playfield first so it has focus. On-screen controls
 - Score, current level, lines cleared, and personal-best display.
 - Ready, playing, paused, and game-over states.
 - System, Light, and Dark themes, cycled with the theme button.
+- Theme-adaptive playfield: white board with dark blocks in Light mode; near-black board with white blocks in Dark mode. Piece previews, grid, and overlays follow the active theme.
 - Keyboard and touch-friendly on-screen controls.
 - Reduced-motion styling and visible keyboard focus treatment.
 - Personal best and theme preference saved locally through Chrome extension storage.

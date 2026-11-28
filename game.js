@@ -6,16 +6,7 @@
   const CELL = 30;
   const PREVIEW_CELL = 17;
   const TYPES = ["I", "O", "T", "S", "Z", "J", "L"];
-  // Every piece uses a different neutral value; the game remains monochrome.
-  const COLORS = {
-    I: "#F4F4F2",
-    O: "#DADAD6",
-    T: "#C5C5C1",
-    S: "#AFAFAC",
-    Z: "#E8E8E4",
-    J: "#989894",
-    L: "#CECECA"
-  };
+  // Tetrominoes use one theme-aware monochrome fill for a consistent board.
   const SHAPES = {
     I: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],
     O: [[1,1],[1,1]],
@@ -236,23 +227,37 @@
     return ctx;
   }
 
-  function drawTile(ctx, x, y, size, type, alpha = 1) {
+  function getCanvasPalette() {
+    const styles = window.getComputedStyle(document.documentElement);
+    const token = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
+    return {
+      boardBackground: token("--board-bg", "#141414"),
+      boardGrid: token("--board-grid", "#292929"),
+      blockFill: token("--block-fill", "#FFFFFF"),
+      blockStroke: token("--block-stroke", "rgba(17,17,17,.2)"),
+      ghostStroke: token("--ghost-stroke", "rgba(245,245,240,.52)"),
+      previewEmpty: token("--preview-empty", "#686868")
+    };
+  }
+
+  function drawTile(ctx, x, y, size, palette, alpha = 1) {
     ctx.save();
     ctx.globalAlpha = alpha;
-    ctx.fillStyle = COLORS[type] || "#eeeeea";
+    ctx.fillStyle = palette.blockFill;
     ctx.fillRect(x + 1, y + 1, size - 2, size - 2);
-    ctx.strokeStyle = "rgba(17,17,17,.42)";
+    ctx.strokeStyle = palette.blockStroke;
     ctx.lineWidth = 1;
     ctx.strokeRect(x + 1.5, y + 1.5, size - 3, size - 3);
     ctx.restore();
   }
 
   function drawBoard() {
+    const palette = getCanvasPalette();
     const ctx = setupCanvas(boardCanvas, COLS * CELL, ROWS * CELL);
-    ctx.fillStyle = "#141414";
+    ctx.fillStyle = palette.boardBackground;
     ctx.fillRect(0, 0, COLS * CELL, ROWS * CELL);
 
-    ctx.strokeStyle = "#292929";
+    ctx.strokeStyle = palette.boardGrid;
     ctx.lineWidth = 1;
     for (let x = 0; x <= COLS; x += 1) {
       ctx.beginPath();
@@ -269,18 +274,18 @@
 
     for (let y = 0; y < ROWS; y += 1) {
       for (let x = 0; x < COLS; x += 1) {
-        if (board[y][x]) drawTile(ctx, x * CELL, y * CELL, CELL, board[y][x]);
+        if (board[y][x]) drawTile(ctx, x * CELL, y * CELL, CELL, palette);
       }
     }
 
     if (active && phase !== "over") {
       const ghostY = getGhostY();
-      drawPiece(ctx, active, ghostY, true);
-      drawPiece(ctx, active, active.y, false);
+      drawPiece(ctx, active, ghostY, true, palette);
+      drawPiece(ctx, active, active.y, false, palette);
     }
   }
 
-  function drawPiece(ctx, piece, yPosition, ghost) {
+  function drawPiece(ctx, piece, yPosition, ghost, palette) {
     for (let y = 0; y < piece.matrix.length; y += 1) {
       for (let x = 0; x < piece.matrix[y].length; x += 1) {
         if (!piece.matrix[y][x]) continue;
@@ -288,11 +293,11 @@
         const py = (yPosition + y) * CELL;
         if (py < 0) continue;
         if (ghost) {
-          ctx.strokeStyle = "rgba(245,245,240,.52)";
+          ctx.strokeStyle = palette.ghostStroke;
           ctx.lineWidth = 1.5;
           ctx.strokeRect(px + 4, py + 4, CELL - 8, CELL - 8);
         } else {
-          drawTile(ctx, px, py, CELL, piece.type);
+          drawTile(ctx, px, py, CELL, palette);
         }
       }
     }
@@ -304,9 +309,10 @@
     const height = Math.max(1, Math.round(bounds.height || (canvas === holdCanvas ? 72 : 60)));
     const previewCell = Math.max(8, Math.min(PREVIEW_CELL, width / 5, height / 4));
     const ctx = setupCanvas(canvas, width, height);
+    const palette = getCanvasPalette();
     ctx.clearRect(0, 0, width, height);
     if (!type) {
-      ctx.strokeStyle = "#686868";
+      ctx.strokeStyle = palette.previewEmpty;
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 4]);
       ctx.strokeRect(35, height / 2 - 12, 50, 24);
@@ -330,7 +336,7 @@
     const top = (height - shapeHeight) / 2;
     for (let y = minY; y <= maxY; y += 1) {
       for (let x = minX; x <= maxX; x += 1) {
-        if (matrix[y][x]) drawTile(ctx, left + (x - minX) * previewCell, top + (y - minY) * previewCell, previewCell, type);
+        if (matrix[y][x]) drawTile(ctx, left + (x - minX) * previewCell, top + (y - minY) * previewCell, previewCell, palette);
       }
     }
   }
@@ -581,6 +587,7 @@
     });
   });
   window.addEventListener("resize", drawAll);
+  window.addEventListener("blockfall:themechange", drawAll);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && phase === "playing") togglePause();
   });
