@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F4F4">
+  <meta name="description" content="Tentris is a focused falling-block puzzle game for Chrome. Play in your browser, or keep it beside your work in Chrome's side panel.">
+  <meta name="application-name" content="Tentris">
+  <title>Tentris — A little space for one more game</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js" defer></script>
+  <script src="game.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="site-shell" id="top">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Tentris home">
+        <img src="assets/logo.svg" alt="" width="38" height="38" class="brand-mark">
+        <span>Ten<span class="brand-light">tris</span></span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#controls">Controls</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <div class="top-actions">
+        <button id="theme-button" class="theme-button" type="button" aria-label="Current theme: System. Click to switch theme." title="Switch theme">
+          <span aria-hidden="true">◐</span><span id="theme-label">System</span>
+        </button>
+        <a class="header-cta" href="#install">Get Tentris <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero page-width" aria-labelledby="hero-title">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A CLASSIC PUZZLE, WITH ROOM TO THINK</p>
+          <h1 id="hero-title">Make the<br>falling pieces<br><span>fit.</span></h1>
+          <p class="hero-lede">A quiet, focused take on the falling-block classic. Build a clean stack, clear the line, and see how long you can keep the board open.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#play">Play a round <span aria-hidden="true">↘</span></a>
+            <a class="text-link" href="#install">Get the Chrome extension <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-footnote">NO ACCOUNT · NO NETWORK REQUIRED · CHROME 116+</p>
+        </div>
+
+        <div class="hero-visual reveal delay-1" aria-label="Tentris game preview">
+          <div class="visual-topline"><span>TENTRIS / 01</span><span>CLASSIC MODE</span></div>
+          <div class="visual-board" aria-hidden="true">
+            <div class="visual-grid">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="visual-piece piece-a"><b></b><b></b><b></b><b></b></div>
+            <div class="visual-piece piece-b"><b></b><b></b><b></b><b></b></div>
+            <div class="visual-piece piece-c"><b></b><b></b><b></b><b></b></div>
+            <div class="visual-piece piece-d"><b></b><b></b><b></b><b></b></div>
+            <div class="visual-piece piece-ghost"><b></b><b></b><b></b><b></b></div>
+          </div>
+          <div class="visual-score"><span><small>LINES CLEARED</small><strong>024</strong></span><span><small>PERSONAL BEST</small><strong>012840</strong></span></div>
+          <p class="visual-caption">One more line. One more run.</p>
+        </div>
+      </section>
+
+      <section class="facts-strip page-width reveal" aria-label="At a glance">
+        <div><span class="fact-value">10 × 20</span><span class="fact-label">PLAYFIELD</span></div>
+        <div><span class="fact-value">07</span><span class="fact-label">PIECE TYPES</span></div>
+        <div><span class="fact-value">03</span><span class="fact-label">THEME MODES</span></div>
+        <div><span class="fact-value">LOCAL</span><span class="fact-label">SCORE & PREFERENCES</span></div>
+      </section>
+
+      <section class="section intro-section page-width" id="about">
+        <p class="section-index reveal">01 / THE IDEA</p>
+        <div class="intro-layout">
+          <h2 class="reveal">Small rules.<br>Big satisfaction.</h2>
+          <div class="intro-text reveal delay-1">
+            <p>Tentris keeps the familiar puzzle in focus. Pieces fall into a 10 × 20 playfield. Place them to complete horizontal lines; each clear adds to your score, and every ten lines moves you up a level.</p>
+            <p>Use the ghost piece to read a landing, keep a piece in reserve, and look three moves ahead. The interface stays monochrome and out of the way, so the board does the talking.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="play-section page-width" id="play" aria-labelledby="play-title">
+        <div class="section-heading-row reveal">
+          <div>
+            <p class="section-index">02 / PLAY NOW</p>
+            <h2 id="play-title">Find your rhythm.</h2>
+          </div>
+          <p class="section-side-copy">A complete game, right here in the page.<br>Click the board, then use your keyboard.</p>
+        </div>
+
+        <div class="game-shell reveal">
+          <div class="game-main">
+            <div class="game-panel-top"><span>LIVE PLAYFIELD</span><span class="live-indicator" id="game-status"><i></i> READY</span></div>
+            <div class="board-frame">
+              <canvas id="game-board" width="300" height="600" tabindex="0" role="img" aria-label="Tentris playfield, 10 columns by 20 rows. Focus this board to use the keyboard controls."></canvas>
+              <div id="game-overlay" class="game-overlay is-minimal">
+                <p id="overlay-kicker" class="overlay-kicker" hidden></p>
+                <h2 id="overlay-title" hidden></h2>
+                <p id="overlay-copy" hidden></p>
+                <button id="start-button" class="button button-light overlay-action" type="button">Start game <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+            <div class="board-caption"><span>10 × 20 GRID</span><span>ENDLESS RUN</span><span>SPACE TO DROP</span></div>
+          </div>
+
+          <aside class="game-sidebar" aria-label="Game stats and controls">
+            <div class="play-stats">
+              <article class="play-stat play-stat-primary"><span>SCORE</span><strong id="play-score">000000</strong></article>
+              <article class="play-stat"><span>LEVEL</span><strong id="play-level">01</strong></article>
+              <article class="play-stat"><span>PERSONAL BEST</span><strong id="best-value">000000</strong></article>
+              <article class="play-stat"><span>LINES CLEARED</span><strong id="lines-value">000</strong></article>
+            </div>
+
+            <div class="preview-row">
+              <article class="preview-card hold-card">
+                <div class="card-heading"><h3>HOLD</h3><span>C</span></div>
+                <canvas id="hold-preview" width="120" height="80" aria-label="Held piece preview"></canvas>
+              </article>
+              <article class="preview-card next-card">
+                <div class="card-heading"><h3>UP NEXT</h3><span>01—03</span></div>
+                <div id="next-list" class="next-list">
+                  <canvas width="120" height="50" aria-label="Next piece one"></canvas>
+                  <canvas width="120" height="50" aria-label="Next piece two"></canvas>
+                  <canvas width="120" height="50" aria-label="Next piece three"></canvas>
+                </div>
+              </article>
+            </div>
+
+            <div class="controls-card">
+              <div class="card-heading controls-heading"><h3>QUICK CONTROLS</h3><span>KEYBOARD / TOUCH</span></div>
+              <div class="direction-controls" aria-label="Movement controls">
+                <button class="control-button" type="button" data-control="left" aria-label="Move left">←</button>
+                <button class="control-button" type="button" data-control="rotate" aria-label="Rotate clockwise">↻</button>
+                <button class="control-button" type="button" data-control="down" aria-label="Soft drop">↓</button>
+                <button class="control-button" type="button" data-control="right" aria-label="Move right">→</button>
+              </div>
+              <div class="piece-controls">
+                <button class="button button-secondary" type="button" data-control="hold">Hold piece <span>C</span></button>
+                <button class="button button-secondary" type="button" data-control="drop">Hard drop <span>Space</span></button>
+              </div>
+              <div class="game-actions">
+                <button id="pause-button" class="button button-dark" type="button" disabled>Pause <span aria-hidden="true">Ⅱ</span></button>
+                <button id="restart-button" class="button button-outline" type="button">Restart <span aria-hidden="true">↺</span></button>
+              </div>
+              <p class="keyboard-hint">← → move <i>·</i> ↑ / X rotate <i>·</i> Space drop <i>·</i> P pause</p>
+            </div>
+            <p class="game-note">Your personal best is saved on this device.</p>
+          </aside>
+        </div>
+        <p id="game-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+      </section>
+
+      <section class="section features-section page-width" id="features">
+        <div class="section-heading-row reveal">
+          <div><p class="section-index">03 / WHAT'S INCLUDED</p><h2>Everything in<br>its right place.</h2></div>
+          <p class="section-side-copy">A small set of thoughtful tools.<br>Nothing between you and the next move.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal"><span class="feature-number">01</span><span class="feature-glyph glyph-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><h3>A measured<br>playfield.</h3><p>A classic 10 × 20 grid, seven-piece shuffled bag, and wall-aware rotation keep each run grounded in familiar rules.</p></article>
+          <article class="feature-card reveal delay-1"><span class="feature-number">02</span><span class="feature-glyph glyph-ghost" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h3>See the<br>landing.</h3><p>A ghost piece outlines where your current block will land if you drop it straight down. Plan the placement before you commit.</p></article>
+          <article class="feature-card reveal"><span class="feature-number">03</span><span class="feature-glyph glyph-hold" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h3>Keep one<br>in reserve.</h3><p>Store a piece in the Hold slot and swap it back when it helps. You can hold once for each newly spawned piece.</p></article>
+          <article class="feature-card reveal delay-1"><span class="feature-number">04</span><span class="feature-glyph glyph-next" aria-hidden="true"><i></i><i></i><i></i></span><h3>Think three<br>moves ahead.</h3><p>The Up Next rail shows the next three pieces, giving you a little space to shape the board ahead of time.</p></article>
+          <article class="feature-card reveal"><span class="feature-number">05</span><span class="feature-glyph glyph-score" aria-hidden="true">123</span><h3>Track the<br>climb.</h3><p>Score, level, lines cleared, and personal best stay visible. The game speeds up as your level rises.</p></article>
+          <article class="feature-card reveal delay-1"><span class="feature-number">06</span><span class="feature-glyph glyph-theme" aria-hidden="true">◐</span><h3>Make it<br>comfortable.</h3><p>Choose System, Light, or Dark. The board, block contrast, preview pieces, and interface adapt to the active theme.</p></article>
+        </div>
+      </section>
+
+      <section class="workflow-section page-width" id="how-it-works">
+        <div class="workflow-heading reveal">
+          <div><p class="section-index">04 / THE FLOW</p><h2>Three simple moves.<br>Then keep going.</h2></div>
+          <p>Every piece is a small decision. The best runs come from staying calm, leaving room, and knowing what's next.</p>
+        </div>
+        <div class="workflow-list">
+          <article class="workflow-step reveal"><span class="step-number">STEP 01</span><div><h3>Place the piece.</h3><p>Move left or right and rotate to find a fit. The ghost outline shows the landing point before you drop.</p></div><span class="step-mark">↘</span></article>
+          <article class="workflow-step reveal"><span class="step-number">STEP 02</span><div><h3>Complete a line.</h3><p>Fill every cell in a horizontal row. Completed lines disappear, your score increases, and the board opens up again.</p></div><span class="step-mark">—</span></article>
+          <article class="workflow-step reveal"><span class="step-number">STEP 03</span><div><h3>Read what comes next.</h3><p>Use Hold to save a useful shape and watch the three-piece preview. Every ten lines cleared advances the level.</p></div><span class="step-mark">↑</span></article>
+        </div>
+      </section>
+
+      <section class="controls-section page-width" id="controls">
+        <div class="controls-intro reveal"><p class="section-index">05 / INPUT</p><h2>Your hands<br>know the way.</h2><p>Click the playfield to give it keyboard focus. On-screen controls are available for touch and pointer input.</p></div>
+        <div class="controls-table-wrap reveal delay-1">
+          <div class="table-caption"><span>CONTROL MAP</span><span>KEYBOARD / ON-SCREEN</span></div>
+          <div class="control-line"><span class="control-action">Move left / right</span><span class="key-set"><kbd>←</kbd><kbd>→</kbd><em>or arrows</em></span></div>
+          <div class="control-line"><span class="control-action">Soft drop</span><span class="key-set"><kbd>↓</kbd></span></div>
+          <div class="control-line"><span class="control-action">Rotate clockwise</span><span class="key-set"><kbd>↑</kbd><kbd>X</kbd></span></div>
+          <div class="control-line"><span class="control-action">Rotate counter-clockwise</span><span class="key-set"><kbd>Z</kbd></span></div>
+          <div class="control-line"><span class="control-action">Hard drop</span><span class="key-set"><kbd class="key-wide">SPACE</kbd></span></div>
+          <div class="control-line"><span class="control-action">Hold / swap piece</span><span class="key-set"><kbd>C</kbd></span></div>
+          <div class="control-line"><span class="control-action">Pause / resume</span><span class="key-set"><kbd>P</kbd><kbd>ESC</kbd></span></div>
+          <div class="control-line"><span class="control-action">Restart</span><span class="key-set"><kbd>R</kbd></span></div>
+          <div class="control-line"><span class="control-action">Start / play again</span><span class="key-set"><kbd>ENTER</kbd></span></div>
+        </div>
+      </section>
+
+      <section class="privacy-section page-width" id="privacy">
+        <div class="privacy-layout">
+          <div class="privacy-copy reveal">
+            <p class="section-index">06 / PRIVACY & PERMISSIONS</p>
+            <h2>Your game.<br>Your browser.</h2>
+            <p>Tentris runs locally in Chrome's native side panel. It does not need access to the websites you visit, and the project does not include network requests as part of normal game operation.</p>
+            <div class="privacy-tags"><span>No account</span><span>No analytics</span><span>No host permissions</span></div>
+          </div>
+          <div class="privacy-card reveal delay-1">
+            <div class="privacy-card-head"><span>PERMISSIONS USED</span><span>02</span></div>
+            <div class="permission-row"><span class="permission-symbol" aria-hidden="true">▣</span><div><strong>sidePanel</strong><p>Lets Chrome show the game in its native side panel and open it from the toolbar action.</p></div></div>
+            <div class="permission-row"><span class="permission-symbol" aria-hidden="true">◫</span><div><strong>storage</strong><p>Saves your personal-best score and selected theme in Chrome's local extension storage.</p></div></div>
+            <div class="privacy-card-foot"><i></i><span>Local-first by design. No sign-in or cloud account.</span></div>
+          </div>
+        </div>
+        <p class="privacy-caveat reveal">The extension does not declare website host permissions, content scripts, or browser-tab access. The security notes describe the behavior visible in the current project source; the project has not claimed an independent security audit or formal certification. Removing the extension or clearing its stored extension data may remove locally saved scores and preferences.</p>
+      </section>
+
+      <section class="install-section page-width" id="install">
+        <p class="section-index reveal">07 / INSTALLATION</p>
+        <div class="install-layout">
+          <div class="install-copy reveal">
+            <h2>A little side<br>quest for Chrome.</h2>
+            <p>Tentris is packaged as a Chrome Manifest V3 extension. Load the project folder once, then open the game from your Chrome toolbar whenever you need a quick reset.</p>
+            <div class="install-requirement"><span>REQUIREMENTS</span><strong>Google Chrome 116 or newer</strong><strong>Developer mode for manual install</strong></div>
+            <a class="text-link install-repo-link" href="https://github.com/darshseraphic/Titris" target="_blank" rel="noreferrer">View the project repository <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="install-panel reveal delay-1">
+            <div class="install-panel-head"><span>OPTION 01 / CLONE THE REPOSITORY</span><span class="source-status">SOURCE</span></div>
+            <div class="code-row"><code id="cloneCommand">git clone https://github.com/darshseraphic/Titris.git</code><button class="copy-button" id="copyCloneCommand" type="button">Copy</button></div>
+            <p class="clone-note">After cloning, locate the extension folder that contains <code>manifest.json</code> directly.</p>
+            <div class="install-divider"></div>
+            <div class="install-panel-head"><span>OPTION 02 / LOAD IN CHROME</span><span>6 STEPS</span></div>
+            <ol class="install-steps">
+              <li><span>1</span><div>Open <strong>chrome://extensions</strong> in Chrome.</div></li>
+              <li><span>2</span><div>Turn on <strong>Developer mode</strong>.</div></li>
+              <li><span>3</span><div>Select <strong>Load unpacked</strong>.</div></li>
+              <li><span>4</span><div>Choose the Tentris folder — the one with <code>manifest.json</code> at its root.</div></li>
+              <li><span>5</span><div>Confirm Tentris appears in your extensions list.</div></li>
+              <li><span>6</span><div>Open the toolbar icon. Pin it from Chrome's Extensions menu if needed.</div></li>
+            </ol>
+            <p class="install-footnote">To update an installed copy, replace the project folder and choose <strong>Reload</strong> on its card in <code>chrome://extensions</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section page-width" id="faq">
+        <div class="faq-layout">
+          <div class="reveal"><p class="section-index">08 / QUICK ANSWERS</p><h2>Good to<br>know.</h2></div>
+          <div class="faq-list reveal delay-1">
+            <details><summary>Does Tentris need an internet connection?</summary><p>No. The game and its scripts are packaged with the extension. No external service, account, or network connection is required to play.</p></details>
+            <details><summary>Where is my personal best stored?</summary><p>The extension saves the personal-best score and theme preference through <code>chrome.storage.local</code> in your Chrome profile.</p></details>
+            <details><summary>Can I play with touch controls?</summary><p>Yes. The in-game directional, rotate, hold, and hard-drop buttons can be used instead of the keyboard.</p></details>
+            <details><summary>Why does the game pause when I switch away?</summary><p>The game automatically pauses when its document becomes hidden, such as when the Chrome side panel is no longer visible.</p></details>
+            <details><summary>Can I modify or redistribute the project?</summary><p>The supplied project uses a proprietary source-available license. It permits personal inspection and personal, non-commercial use of an official unmodified release. Modification, redistribution, and commercial use require prior written permission. Read <a href="LICENSE.txt">the full license</a> before using the software.</p></details>
+            <details><summary>Is the extension listed in the Chrome Web Store?</summary><p>The supplied project documentation describes installation from the GitHub repository using Chrome Developer mode; it does not provide a Chrome Web Store listing.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta-section page-width">
+        <div class="final-cta reveal">
+          <img src="assets/logo.svg" alt="" width="48" height="48" class="final-logo">
+          <p class="eyebrow light-eyebrow">ONE MORE ROUND?</p>
+          <h2>Clear a little<br>space.</h2>
+          <p>Find the fit. Clear the line. Come back for another run whenever you like.</p>
+          <a class="button button-light" href="#play">Play Tentris <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer page-width">
+      <div class="footer-main">
+        <div class="footer-brand-block">
+          <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="32" height="32" class="brand-mark"><span>Ten<span class="brand-light">tris</span></span></a>
+          <p>A focused falling-block puzzle for Chrome. Small moments, clear lines, and a little room to think.</p>
+        </div>
+        <div class="footer-links"><span>EXPLORE</span><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#controls">Controls</a><a href="#install">Installation</a></div>
+        <div class="footer-links"><span>PROJECT</span><a href="https://github.com/darshseraphic/Titris" target="_blank" rel="noreferrer">GitHub repository ↗</a><a href="CHANGELOG.md">Changelog</a><a href="SECURITY.md">Security notes</a><a href="LICENSE.txt">License</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> TENTRIS</span><span>BUILT FOR FOCUS. MADE TO BE PLAYED.</span></div>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
